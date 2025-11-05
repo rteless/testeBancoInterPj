@@ -1,0 +1,20 @@
+# Autor: Rodrigo Teles
+@tag
+Feature: Abertura de conta no Banco Inter
+
+  @formularioaberturadecontapf
+  Scenario Outline:: Abertura de conta PF
+  Cenario outLine:Validando fluxo de cadastro de abertura de conta
+
+
+Given que acesse o ambiente de testes "https://inter.co/"
+When clicar no botão abra sua conta
+And preencher o formulario de abertura de conta pf <nome> <telefone> <email> <cpf> <Data Nascimento>
+And clicar no checkbox autorizando 
+And clicar no botao continuar
+Then valido o texto Prontinho recebemos os seus dados 
+
+Examples:
+|nome		    |telefone	  |email		    |cpf		  |Data Nascimento|
+|"Rodrigo Teles"|"11960303789"|"rteles@gmai.com"|"35713303829"|"28/10/1987"	  |
+#|"Rodrigo Teles"|"11960303789"|"rteles@gmai.com"|"35713303829"|"28/10/2015"	  |

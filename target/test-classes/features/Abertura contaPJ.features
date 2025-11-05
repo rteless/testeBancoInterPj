@@ -1,0 +1,18 @@
+# Autor: Rodrigo Teles
+@formulariocontapj
+Feature: Abertura de conta no Banco Inter
+Scenario Outline:: Abertura de conta PJ
+   Cenario outLine:Validando fluxo de cadastro de abertura de conta pj
+
+Given que acesse o ambiente de testes "https://conta-digital-pj.inter.co/login?campanha=LP%20Pj%20Pro"
+When clicar no botão abra sua conta
+And preencher o formulario de abertura de conta pj <nome empresa> <cnpj> 
+And clicar no checkbox autorizando 
+And clicar no botao continuar
+And informe seu email <email empresa>
+Then valido o texto Autenticacao via email. 
+
+Examples:
+|nome empresa		    |cnpj	         |email empresa      |	       
+|"Rodrigo Teles"        |"18837785000117"|"rtles@empresa.com"|
+#|"Rodrigo Oliveira"     |"10000000000007"|rtles@empresa.com|
